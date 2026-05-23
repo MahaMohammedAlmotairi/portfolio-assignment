@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Country Explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="schedule.html">Schedule</a>
+<a href="contact.html">Contact</a>
+<a href="myworks.html">My Works</a>
+</nav>
+</header>
+
+<div class="container">
+
+<aside class="sidebar">
+
+<img src="images/profile.jpg" class="profile-pic">
+
+<h3>About This App</h3>
+<p>
+Search and explore countries using the REST Countries public API.
+</p>
+
+<div class="side-links">
+<a href="myworks.html">← My Works</a>
+<a href="app1.html">View App 1</a>
+</div>
+
+</aside>
+
+<main>
+
+<h2>Country Explorer</h2>
+
+<div class="search-box">
+<input type="text" id="countryInput" placeholder="Enter country name, e.g. Saudi Arabia">
+<button onclick="searchCountry()">Search</button>
+</div>
+
+<p id="statusMessage"></p>
+
+<div id="countryResults" class="country-grid"></div>
+
+</main>
+
+</div>
+
+<footer>
+<p>© 2025 My Website</p>
+</footer>
+
+<script>
+async function searchCountry(){
+const input = document.getElementById("countryInput");
+const results = document.getElementById("countryResults");
+const status = document.getElementById("statusMessage");
+
+const countryName = input.value.trim();
+
+if(countryName === ""){
+alert("Please enter a country name.");
+return;
+}
+
+results.innerHTML = "";
+status.textContent = "Loading...";
+
+try{
+const response = await fetch("https://restcountries.com/v3.1/name/" + countryName);
+
+if(!response.ok){
+throw new Error("Country not found");
+}
+
+const countries = await response.json();
+
+status.textContent = countries.length + " result(s) found";
+
+countries.forEach(function(country){
+const card = document.createElement("div");
+card.className = "country-card";
+
+const flag = country.flags && country.flags.png ? country.flags.png : "";
+const name = country.name.common;
+const capital = country.capital ? country.capital[0] : "N/A";
+const region = country.region;
+const population = country.population.toLocaleString();
+const languageObj = country.languages;
+const languages = languageObj ? Object.values(languageObj).join(", ") : "N/A";
+
+card.innerHTML = `
+<img src="${flag}" alt="${name} flag">
+<h3>${name}</h3>
+<p><strong>Capital:</strong> ${capital}</p>
+<p><strong>Region:</strong> ${region}</p>
+<p><strong>Population:</strong> ${population}</p>
+<p><strong>Languages:</strong> ${languages}</p>
+`;
+
+results.appendChild(card);
+});
+
+}catch(error){
+status.textContent = "No countries found. Try another name.";
+}
+}
+</script>
+
+</body>
+</html>

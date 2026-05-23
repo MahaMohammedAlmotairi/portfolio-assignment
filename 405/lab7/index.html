@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 7</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Unsplash API</h1>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" value="Makkah">
+      <button id="xhrBtn">Search using XHR</button>
+      <button id="promiseBtn">Search using fetch (promises)</button>
+      <button id="asyncBtn">Search using fetch (async/await)</button>
+    </div>
+
+    <p id="message"></p>
+
+    <div id="gallery" class="gallery"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

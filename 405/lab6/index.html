@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 6</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Lab 6</h1>
+    <h2>Like or dislike</h2>
+
+    <div class="vote-boxes">
+      <button class="vote-btn" id="likeBtn">
+        👍 <span id="likeCount">100</span>
+      </button>
+
+      <button class="vote-btn" id="dislikeBtn">
+        👎 <span id="dislikeCount">20</span>
+      </button>
+    </div>
+
+    <h2>Comments</h2>
+
+    <textarea id="commentInput" placeholder="Write a comment..."></textarea>
+
+    <div class="actions">
+      <button id="submitBtn" class="action-btn">Submit</button>
+      <button id="clearBtn" class="action-btn">Clear</button>
+    </div>
+
+    <div id="message"></div>
+
+    <div id="commentsSection"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

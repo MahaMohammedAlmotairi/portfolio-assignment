@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>To-Do List App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="schedule.html">Schedule</a>
+<a href="contact.html">Contact</a>
+<a href="myworks.html">My Works</a>
+</nav>
+</header>
+
+<div class="container">
+
+<aside class="sidebar">
+
+<img src="images/profile.jpg" class="profile-pic">
+
+<h3>About This App</h3>
+<p>
+A simple To-Do List app built with HTML, CSS, and JavaScript.
+</p>
+
+<div class="side-links">
+<a href="myworks.html">← My Works</a>
+<a href="app2.html">View App 2</a>
+</div>
+
+</aside>
+
+<main>
+
+<h2>To-Do List</h2>
+
+<div class="todo-box">
+
+<div class="todo-input">
+<input type="text" id="taskInput" placeholder="Add a new task...">
+<button onclick="addTask()">Add</button>
+</div>
+
+<ul id="taskList"></ul>
+
+<p id="taskCount">0 tasks completed</p>
+
+<button onclick="clearCompleted()">Clear completed</button>
+
+</div>
+
+</main>
+
+</div>
+
+<footer>
+<p>© 2025 My Website</p>
+</footer>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function saveTasks(){
+localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function renderTasks(){
+const taskList = document.getElementById("taskList");
+const taskCount = document.getElementById("taskCount");
+
+taskList.innerHTML = "";
+
+tasks.forEach(function(task, index){
+const li = document.createElement("li");
+li.className = "task-item";
+
+li.innerHTML = `
+<label>
+<input type="checkbox" ${task.completed ? "checked" : ""} onchange="toggleTask(${index})">
+<span class="${task.completed ? "completed" : ""}">${task.text}</span>
+</label>
+<button onclick="deleteTask(${index})">×</button>
+`;
+
+taskList.appendChild(li);
+});
+
+const completed = tasks.filter(task => task.completed).length;
+taskCount.textContent = completed + " of " + tasks.length + " completed";
+}
+
+function addTask(){
+const input = document.getElementById("taskInput");
+const text = input.value.trim();
+
+if(text === ""){
+alert("Please enter a task.");
+return;
+}
+
+tasks.push({text:text, completed:false});
+input.value = "";
+saveTasks();
+renderTasks();
+}
+
+function toggleTask(index){
+tasks[index].completed = !tasks[index].completed;
+saveTasks();
+renderTasks();
+}
+
+function deleteTask(index){
+tasks.splice(index, 1);
+saveTasks();
+renderTasks();
+}
+
+function clearCompleted(){
+tasks = tasks.filter(task => !task.completed);
+saveTasks();
+renderTasks();
+}
+
+renderTasks();
+</script>
+
+</body>
+</html>
